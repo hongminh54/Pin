@@ -1,0 +1,4 @@
+psutil==5.9.6
+win10toast==0.9
+PyQt5==5.15.9
+PyInstaller==6.17.0
