@@ -45,6 +45,12 @@ try:
         NOTIFICATION_MESSAGE,
         ENABLE_SOUND,
         SOUND_FILE,
+        CREATOR_NAME,
+        SHOW_CREDIT,
+        COLOR_CREDIT_BG,
+        COLOR_CREDIT_TEXT,
+        COLOR_CREDIT_ACCENT,
+        COLOR_CREDIT_BORDER,
     )
 except ImportError:
     NOTIFICATION_THRESHOLD = 50
@@ -65,6 +71,12 @@ except ImportError:
     NOTIFICATION_MESSAGE = 'Pin còn {percent}%. Vui lòng cắm sạc ngay!'
     ENABLE_SOUND = True
     SOUND_FILE = 'Windows Notify.wav'
+    CREATOR_NAME = 'Admin'
+    SHOW_CREDIT = True
+    COLOR_CREDIT_BG = '#0f172a'
+    COLOR_CREDIT_TEXT = '#e2e8f0'
+    COLOR_CREDIT_ACCENT = '#38bdf8'
+    COLOR_CREDIT_BORDER = '#38bdf8'
 
 logging.basicConfig(
     level=logging.INFO,
@@ -222,6 +234,43 @@ class BatteryMonitor(QMainWindow):
 
         layout.addLayout(button_layout)
         layout.addStretch()
+
+        if SHOW_CREDIT:
+            credit_frame = QFrame()
+            credit_frame.setFrameShape(QFrame.NoFrame)
+            credit_frame.setStyleSheet(
+                f"background-color: transparent;"
+            )
+            credit_layout = QVBoxLayout()
+            credit_layout.setContentsMargins(16, 16, 16, 8)
+            credit_layout.setSpacing(8)
+
+            separator = QFrame()
+            separator.setFrameShape(QFrame.HLine)
+            separator.setStyleSheet(
+                f"background-color: {COLOR_CREDIT_BORDER};"
+                "border: none;"
+                "height: 2px;"
+                "margin: 0px;"
+            )
+            credit_layout.addWidget(separator)
+
+            credit_label = QLabel(f'Được làm bởi: {CREATOR_NAME}')
+            credit_font = QFont()
+            credit_font.setPointSize(9)
+            credit_font.setBold(True)
+            credit_label.setFont(credit_font)
+            credit_label.setStyleSheet(
+                f"color: {COLOR_CREDIT_ACCENT};"
+                "padding: 6px 0px;"
+                f"background-color: rgba(56, 189, 248, 0.05);"
+                "border-radius: 4px;"
+            )
+            credit_label.setAlignment(Qt.AlignCenter)
+            credit_layout.addWidget(credit_label)
+
+            credit_frame.setLayout(credit_layout)
+            layout.addWidget(credit_frame)
 
         central_widget.setLayout(layout)
 
